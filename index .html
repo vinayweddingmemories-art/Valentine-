@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Muskan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* General Setup */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%);
+        }
+
+        /* Background Animation (Falling Petals) */
+        .petal {
+            position: absolute;
+            background-color: #ff4d6d;
+            border-radius: 150% 0 150% 0;
+            animation: fall linear infinite;
+            opacity: 0.8;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Overlay to Start Music */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            flex-direction: column;
+            color: white;
+            transition: opacity 1s ease;
+        }
+
+        #start-btn {
+            padding: 15px 40px;
+            font-size: 20px;
+            background: #ff4d6d;
+            border: none;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+            transition: transform 0.3s;
+        }
+
+        #start-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Photo Styling & Animation */
+        .photo-frame {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 5px solid white;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Letter Styling */
+        .letter-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            color: #4a4a4a;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3em;
+            color: #d6336c;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .highlight {
+            color: #d6336c;
+            font-weight: 600;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2em;
+            text-align: right;
+            margin-top: 30px;
+            color: #d6336c;
+        }
+
+        /* Music Player (Hidden) */
+        audio {
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="overlay">
+        <h2 style="font-family: 'Dancing Script', cursive; font-size: 3em;">For Muskan...</h2>
+        <button id="start-btn">Click to Open ❤️</button>
+    </div>
+
+    <div class="container">
+        
+        <div class="photo-frame">
+            <img src="photo.jpg" alt="Vinay and Muskan">
+        </div>
+
+        <div class="letter-card">
+            <h1>Meri Pyaari Muskan,</h1>
+            
+            <p>Log kehte hain ki <strong>February pyaar ka mahina hota hai</strong>. Chaaron taraf Rose Day, Propose Day aur Valentine’s Day ki baatein ho rahi hain. Par aaj main tumse ek baat kehna chahta hoon jo mere dil ke sabse kareeb hai.</p>
+            
+            <p>Mera pyaar inn Valentine weeks ka mohtaaz nahi hai.</p>
+            
+            <p>Sach kahoon toh, mere liye tumse pyaar jatane ke liye kisi khaas tareekh ya calendar ki zaroorat nahi hai.</p>
+            
+            <p>🌹 <strong>Mera Rose Day</strong> har wo subah hoti hai jab main aankh kholte hi tumhe apne saamne dekhta hoon.</p>
+            
+            <p>🍫 <strong>Mera Chocolate Day</strong> wo har pal hai jab tum muskura deti ho aur meri saari tension meethi ho jaati hai.</p>
+            
+            <p>💍 <strong>Mera Propose Day</strong> har wo din hai jab main khud ko yaad dilata hoon ki main kitna lucky hoon ki tum meri life mein ho.</p>
+            
+            <p>Ye ek hafta humare rishte ko define nahi kar sakta. Mera Valentine to tum har roz ho—chahe wo boring Monday ho ya aaram bhara Sunday. Mujhe tumhe pyaar karne ke liye kisi "bahane" ya "din" ki zaroorat nahi, kyunki tum meri aadat ho, meri zaroorat ho, aur meri zindagi ho.</p>
+            
+            <p>Isliye, <strong>Happy Valentine's Day</strong>—sirf aaj ke liye nahi, balki aane wale har us din ke liye jab hum saath honge.</p>
+            
+            <div class="signature">
+                Hamesha Sirf Tumhara,<br>
+                Vinay
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Start Button Logic
+        const startBtn = document.getElementById('start-btn');
+        const overlay = document.getElementById('overlay');
+        const music = document.getElementById('bg-music');
+
+        startBtn.addEventListener('click', () => {
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 1000);
+            music.play();
+        });
+
+        // Falling Petals Animation
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+            petal.style.width = Math.random() * 15 + 10 + 'px';
+            petal.style.height = petal.style.width;
+            
+            document.body.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 5000);
+        }
+
+        setInterval(createPetal, 300);
+    </script>
+</body>
+</html>
